@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { getPost } from '../actions';
-import Postform from '../../../components/PostForm';
 import EditPostForm from '../../../components/EditPostForm';
 
 export default async function EditPost({params}: {params: {slug: string};}) {

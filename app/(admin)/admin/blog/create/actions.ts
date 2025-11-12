@@ -2,7 +2,6 @@
 "use server";
 import { prisma } from '@/lib/prisma'; // Your Prisma client instance
 import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 //import { createClient } from '@/utils/supabase/server';
 
@@ -16,7 +15,7 @@ export async function createPost(prevState: any, formData: FormData) {
   const slug = formData.get('slug') as string;
   const excerpt = formData.get('excerpt') as string;
   const content = formData.get('content') as string;
-  let publishedb = formData.get('published') as string;
+  const publishedb = formData.get('published') as string;
   const published = publishedb == 'true' ? true : false;
   const publishedAt = publishedb ? new Date() : null
   const coverUrl = await uploadImage(formData.get('coverurl'), slug)
@@ -48,10 +47,9 @@ export async function createPost(prevState: any, formData: FormData) {
 async function uploadImage(file: any, slug: string) {
   try {
     const fileExt = file.name.split('.').pop();
-    const fileName = `${Date.now()}-${file.name}`;
     const filePath = `${slug}.${fileExt}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('luna-wellness-blog-posts') // Replace with your bucket name
       .upload(filePath, file, {
         cacheControl: '3600',
@@ -75,9 +73,10 @@ async function uploadImage(file: any, slug: string) {
   }
 }
 
-async function linkImageToTable(imageUrl: string, id: string) {
+async function linkImageToTable(imageUrl: string | null, id: string) {
+  if(imageUrl == null) { return ""}
   try {
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('Post') // Replace with your table name
       .update({ coverUrl: imageUrl })
       .eq('id', id)

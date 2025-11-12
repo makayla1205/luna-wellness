@@ -8,11 +8,6 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import{ Toaster } from "@/components/ui/sonner"
 
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "Luna Welness Co.",
   description: "Holistic Health & Lifestyle Coaching",

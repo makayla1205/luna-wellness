@@ -13,7 +13,7 @@ export async function editPost(prevState: any, formData: FormData) {
         const slug = formData.get('slug') as string;
         const excerpt = formData.get('excerpt') as string;
         const content = formData.get('content') as string;
-        let publishedb = formData.get('published') as string;
+        const publishedb = formData.get('published') as string;
         const published = publishedb == 'true' ? true : false;
 
         const existing = await prisma.post.findUnique({
@@ -95,11 +95,12 @@ export async function deletePost(postId: string) {
 }
 
 export async function deleteImage(post: Post) {
+    if(post.coverUrl == null) { return }
     try {
         const urlParts = post.coverUrl.split('/');
         const filePath = urlParts.slice(urlParts.indexOf('luna-wellness-blog-posts') + 1).join('/');
         console.log(filePath);
-        const { data, error } = await supabase.storage
+        await supabase.storage
       .from('luna-wellness-blog-posts') // Replace with your bucket name
       .remove([filePath]);
       console.log("Deleted Image:", filePath);
@@ -111,10 +112,9 @@ export async function deleteImage(post: Post) {
 async function uploadImage(file: any, slug: string) {
   try {
     const fileExt = file.name.split('.').pop();
-    const fileName = `${Date.now()}-${file.name}`;
     const filePath = `${slug}.${fileExt}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('luna-wellness-blog-posts') // Replace with your bucket name
       .upload(filePath, file, {
         cacheControl: '3600',

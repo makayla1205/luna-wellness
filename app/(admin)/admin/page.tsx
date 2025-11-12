@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import React from 'react';
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 

@@ -8,7 +8,7 @@ import { useActionState } from "react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 
 export default function EditPostForm({post}: {post: Post}) {
-    const { handleSubmit, control, register, formState: { errors }, reset, formState, formState: { isSubmitSuccessful },  } = useForm({
+    const { handleSubmit, control, register, formState: { errors } } = useForm({
             defaultValues: {
                 id: post?.id,
                 title: post?.title,

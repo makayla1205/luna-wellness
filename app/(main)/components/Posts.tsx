@@ -1,7 +1,6 @@
 'use client'
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
-import { Post, PrismaClient } from '@prisma/client';
+import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
 import { use } from 'react';

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Heading from '@tiptap/extension-heading'
-import Link from "@tiptap/extension-link";
 import Menubar from "./Menubar";
 import { cn } from "@/lib/utils";
 

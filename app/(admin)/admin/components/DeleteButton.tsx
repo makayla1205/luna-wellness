@@ -8,6 +8,6 @@ const handleDelete = async (postId: string) => {
 
 export default function DeleteButton({postId}: {postId: string}) {
     return (
-        <Button className="hover:bg-resada-green/90" onClick={ (e:any) => handleDelete(postId)}>Delete Post</Button>
+        <Button className="hover:bg-resada-green/90" onClick={ () => handleDelete(postId)}>Delete Post</Button>
     )
 }

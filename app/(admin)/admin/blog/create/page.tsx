@@ -4,7 +4,7 @@ import { useForm, Controller } from 'react-hook-form';
 import TiptapEditor from '../../components/Tiptap';
 import { createPost } from './actions';
 import slugify from 'slugify'
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertTitle } from "@/components/ui/alert"
 
 export default function NewPost() {
   const { handleSubmit, control, register, formState: { errors }, watch, setValue } = useForm({});
